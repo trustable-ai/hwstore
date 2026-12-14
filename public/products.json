@@ -1,0 +1,25 @@
+{
+  "image": "products.png",
+  "columns": 4,
+  "rows": 4,
+  "currency": "EUR",
+  "prices_are_examples": true,
+  "products": [
+    { "row": 1, "column": 1, "name": "Claw hammer", "price": 14.90, "description": "Steel claw hammer with a non-slip grip for driving and removing nails." },
+    { "row": 1, "column": 2, "name": "Cordless drill", "price": 69.90, "description": "Compact cordless drill for everyday drilling and screwdriving jobs." },
+    { "row": 1, "column": 3, "name": "Adjustable wrench", "price": 12.90, "description": "Steel wrench with an adjustable jaw for gripping nuts and bolts of different sizes." },
+    { "row": 1, "column": 4, "name": "Screwdriver", "price": 5.90, "description": "Hand screwdriver with a comfortable red handle for household repairs." },
+    { "row": 2, "column": 1, "name": "Tape measure", "price": 8.90, "description": "Retractable tape measure in a durable case for quick, accurate measurements." },
+    { "row": 2, "column": 2, "name": "Pliers", "price": 11.90, "description": "All-purpose pliers with cushioned grips for holding, bending and cutting wire." },
+    { "row": 2, "column": 3, "name": "Screws", "price": 4.90, "description": "Assorted metal screws for general fixing and assembly projects." },
+    { "row": 2, "column": 4, "name": "Box of nails", "price": 6.90, "description": "Convenient box of metal nails for woodworking and general repairs." },
+    { "row": 3, "column": 1, "name": "Paint roller", "price": 9.90, "description": "Paint roller with a soft sleeve for smooth coverage on walls and ceilings." },
+    { "row": 3, "column": 2, "name": "Paintbrush", "price": 7.90, "description": "Wooden-handled paintbrush for trim, edges and small painting jobs." },
+    { "row": 3, "column": 3, "name": "Circular saw blade", "price": 19.90, "description": "Toothed circular saw blade for making clean cuts in suitable materials." },
+    { "row": 3, "column": 4, "name": "Spirit level", "price": 13.90, "description": "Lightweight spirit level with easy-to-read vials for horizontal and vertical alignment." },
+    { "row": 4, "column": 1, "name": "Padlock", "price": 10.90, "description": "Metal padlock for securing lockers, gates and storage boxes." },
+    { "row": 4, "column": 2, "name": "Work gloves", "price": 8.90, "description": "Protective work gloves with reinforced palms for handling tools and materials." },
+    { "row": 4, "column": 3, "name": "Door hinge", "price": 5.90, "description": "Metal door hinge with pre-drilled mounting holes for installation or replacement." },
+    { "row": 4, "column": 4, "name": "Duct tape", "price": 6.90, "description": "Versatile gray duct tape for temporary repairs, bundling and sealing." }
+  ]
+}

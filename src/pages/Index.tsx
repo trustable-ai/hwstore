@@ -12,11 +12,11 @@ const Index = () => {
             />
           </div>
 
-          {/* Splash */}
+          {/* Products */}
           <div className="w-full animate-in fade-in slide-in-from-bottom-4 duration-700 delay-150">
             <img
-              src="/splash.png"
-              alt="Splash"
+              src="/products.png"
+              alt="Products"
               className="w-full h-auto rounded-2xl"
             />
           </div>
