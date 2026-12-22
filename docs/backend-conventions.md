@@ -111,7 +111,7 @@ degrade with a clean error envelope instead of crashing.
 | Partners | `v1` | `v1/customers`, `v1/suppliers` — full CRUD, search/filter/paginate, contacts + addresses, purchase/purchase-order history, notes (implemented) |
 | Sales | `v1` | `v1/sales` (checkout transaction, history, detail + receipt, cancel — implemented), `v1/payment-methods` (configurable tender registry — implemented), `v1/sale`, `v1/sales-returns`, `v1/quotes` |
 | Purchasing | `v1` | `v1/purchase-orders`, `v1/goods-receiving` |
-| Inventory | `v1` | `v1/inventory` (stock levels + entry/exit/adjustment/transfer operations — implemented), `v1/stock-movements` (append-only ledger, read-only — implemented). Adjustments post through `v1/inventory`; no separate `v1/stock-adjustments` action |
+| Inventory | `v1` | `v1/inventory` (stock levels + the active `warehouses[]` registry + entry/exit/adjustment/transfer operations — implemented), `v1/stock-movements` (append-only ledger, read-only — implemented). Adjustments post through `v1/inventory`; no separate `v1/stock-adjustments` action |
 | Finance/ops | `v1` | `v1/expenses`, `v1/reports` |
 | Administration | `v1` | `v1/users`, `v1/settings` |
 

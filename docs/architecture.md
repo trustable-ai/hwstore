@@ -65,7 +65,7 @@ The mock data layer stays as a **fallback/demo fixture** and as the contract
 reference for API shapes; pages migrate to API hooks incrementally, route by
 route, starting with POS and Products (the daily-operation critical path).
 
-**Wiring status (Steps 6–14).** The catalog screens (Products, ProductDetail,
+**Wiring status (Steps 6–15).** The catalog screens (Products, ProductDetail,
 Categories, Brands, Barcodes, POS, Topbar global search, Inventory) and the
 partner screens (Customers, CustomerDetail, Suppliers, SupplierDetail) are
 wired to the live Python actions through the typed client in
@@ -115,8 +115,26 @@ are always new compensating movements. An `adjustment` also writes a first-class
 and responsible user. Completing a sale automatically registers a `sale`
 movement and cancelling it registers a compensating `sale_return` movement; the
 stock invariant `inventory.qty_on_hand == Σ inventory_movements.qty` is proven
-per warehouse. The Inventory and StockMovements frontend screens still read the
-mock fixtures until the next wiring phase; the APIs they will call are deployed.
+per warehouse.
+
+**Step 15 (inventory frontend) is live and fully validated over HTTP** — 52/52
+checks in `scripts/validate_step15.py`. The inventory screens are now wired to
+the live backend: `Inventory.tsx` is a stock dashboard (low/out-of-stock
+counters, a low-stock alert banner, and a per-warehouse stock table with search,
+warehouse/low-stock/zero-stock filters, sorting and server-driven pagination)
+where every row offers entry/exit/adjustment/transfer actions;
+`StockMovements.tsx` is the movement-history ledger with
+product/variant/type/doc-type/warehouse/date-range filters; `ProductDetail.tsx`
+shows a per-warehouse stock breakdown and the product's complete stock history;
+and the sidebar shows a live low-stock alert badge. All four stock operations
+share one `StockOperationDialog` (`src/components/inventory/`), and stock levels
+always come from `v1/inventory` — never from mock fixtures. Completing a sale
+automatically refreshes the inventory and movement caches (`useCreateSale`
+invalidates them), and the validation script proves the full loop end to end: a
+sale decrements stock and appends a `sale` movement, and cancelling restores
+stock with a compensating `sale_return` movement. The only backend addition is
+the active warehouse registry (`warehouses[]`) served by `GET /v1/inventory`, so
+the frontend never hardcodes warehouse ids.
 
 ---
 
@@ -186,7 +204,7 @@ Rules that follow from this flow (enforced by the Trustant contract):
 | `v1/quotes` | GET, POST, PUT | List / create / status + **convert-to-sale** |
 | `v1/purchase-orders` | GET, POST, PUT | List / create / status (draft→ordered→cancelled) |
 | `v1/goods-receiving` | GET, POST | List / **receipt transaction** (§5.2) |
-| `v1/inventory` | GET, POST | **Perpetual inventory**: GET stock levels per warehouse (on-hand, reserved, available, reorder flag, low-stock filter, cross-warehouse availability `totals`, global low/out-of-stock counters); POST the four stock operations `entry`/`exit`/`adjustment`/`transfer` in one transaction with deterministic `(warehouse_id, variant_id)` row locking, append-only ledger movements, and an `ADJ-<year>-NNNNN` correction document (reason + responsible user) for adjustments |
+| `v1/inventory` | GET, POST | **Perpetual inventory**: GET stock levels per warehouse (on-hand, reserved, available, reorder flag, low-stock filter, cross-warehouse availability `totals`, global low/out-of-stock counters, and the active `warehouses[]` registry); POST the four stock operations `entry`/`exit`/`adjustment`/`transfer` in one transaction with deterministic `(warehouse_id, variant_id)` row locking, append-only ledger movements, and an `ADJ-<year>-NNNNN` correction document (reason + responsible user) for adjustments |
 | `v1/stock-movements` | GET | Append-only movement ledger (product, quantity, type, date, document reference, user, note); filters variant/warehouse/type/doc-type/date-range, server pagination. Read-only over HTTP — historical movements are immutable (`trg_movements_immutable`) |
 | `v1/stock-adjustments` | — | Adjustments are posted through `v1/inventory` (`operation="adjustment"`), which writes the `stock_adjustments` correction document and a ledger movement; no separate action is needed |
 | `v1/expenses` | GET, POST, PUT, DELETE | Expense CRUD |
