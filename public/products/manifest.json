@@ -1,0 +1,835 @@
+{
+  "sourceImage": "products/products.png",
+  "sourceSize": [
+    1254,
+    1254
+  ],
+  "grid": {
+    "rows": 4,
+    "columns": 4
+  },
+  "background": [
+    202,
+    201,
+    202
+  ],
+  "note": "Crops extracted from the original image; original preserved untouched. Identification per supplied products.json metadata.",
+  "cells": [
+    {
+      "row": 1,
+      "column": 1,
+      "file": "products/0101-claw-hammer.png",
+      "name": "Claw hammer",
+      "width": 312,
+      "height": 312,
+      "cellBackground": [
+        234,
+        234,
+        234
+      ],
+      "contentCoverage": 0.2482,
+      "contentBBox": [
+        0,
+        0,
+        312,
+        312
+      ],
+      "avgColor": [
+        122,
+        118,
+        115
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            32,
+            32,
+            32
+          ],
+          "pixels": 4881
+        },
+        {
+          "rgb": [
+            192,
+            192,
+            192
+          ],
+          "pixels": 3906
+        },
+        {
+          "rgb": [
+            64,
+            64,
+            64
+          ],
+          "pixels": 3011
+        }
+      ]
+    },
+    {
+      "row": 1,
+      "column": 2,
+      "file": "products/0102-cordless-drill.png",
+      "name": "Cordless drill",
+      "width": 313,
+      "height": 312,
+      "cellBackground": [
+        234,
+        234,
+        233
+      ],
+      "contentCoverage": 0.3813,
+      "contentBBox": [
+        0,
+        0,
+        313,
+        312
+      ],
+      "avgColor": [
+        120,
+        98,
+        50
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            32,
+            32,
+            32
+          ],
+          "pixels": 10150
+        },
+        {
+          "rgb": [
+            192,
+            128,
+            0
+          ],
+          "pixels": 3947
+        },
+        {
+          "rgb": [
+            0,
+            0,
+            0
+          ],
+          "pixels": 3574
+        }
+      ]
+    },
+    {
+      "row": 1,
+      "column": 3,
+      "file": "products/0103-adjustable-wrench.png",
+      "name": "Adjustable wrench",
+      "width": 311,
+      "height": 312,
+      "cellBackground": [
+        238,
+        236,
+        236
+      ],
+      "contentCoverage": 0.2039,
+      "contentBBox": [
+        0,
+        28,
+        311,
+        312
+      ],
+      "avgColor": [
+        153,
+        151,
+        149
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            192,
+            192,
+            192
+          ],
+          "pixels": 4740
+        },
+        {
+          "rgb": [
+            160,
+            160,
+            160
+          ],
+          "pixels": 4072
+        },
+        {
+          "rgb": [
+            128,
+            128,
+            128
+          ],
+          "pixels": 2953
+        }
+      ]
+    },
+    {
+      "row": 1,
+      "column": 4,
+      "file": "products/0104-screwdriver.png",
+      "name": "Screwdriver",
+      "width": 313,
+      "height": 312,
+      "cellBackground": [
+        233,
+        232,
+        232
+      ],
+      "contentCoverage": 0.2052,
+      "contentBBox": [
+        0,
+        0,
+        313,
+        312
+      ],
+      "avgColor": [
+        179,
+        112,
+        108
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            192,
+            192,
+            192
+          ],
+          "pixels": 3470
+        },
+        {
+          "rgb": [
+            160,
+            32,
+            32
+          ],
+          "pixels": 1109
+        },
+        {
+          "rgb": [
+            160,
+            160,
+            160
+          ],
+          "pixels": 1070
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "file": "products/0201-tape-measure.png",
+      "name": "Tape measure",
+      "width": 312,
+      "height": 312,
+      "cellBackground": [
+        236,
+        235,
+        236
+      ],
+      "contentCoverage": 0.4671,
+      "contentBBox": [
+        0,
+        0,
+        311,
+        312
+      ],
+      "avgColor": [
+        147,
+        141,
+        129
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            128,
+            128,
+            128
+          ],
+          "pixels": 7837
+        },
+        {
+          "rgb": [
+            160,
+            128,
+            128
+          ],
+          "pixels": 5697
+        },
+        {
+          "rgb": [
+            160,
+            160,
+            160
+          ],
+          "pixels": 5519
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "file": "products/0202-pliers.png",
+      "name": "Pliers",
+      "width": 313,
+      "height": 312,
+      "cellBackground": [
+        234,
+        233,
+        234
+      ],
+      "contentCoverage": 0.3253,
+      "contentBBox": [
+        0,
+        0,
+        313,
+        312
+      ],
+      "avgColor": [
+        99,
+        119,
+        147
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            192,
+            192,
+            192
+          ],
+          "pixels": 5667
+        },
+        {
+          "rgb": [
+            32,
+            96,
+            160
+          ],
+          "pixels": 2952
+        },
+        {
+          "rgb": [
+            160,
+            160,
+            160
+          ],
+          "pixels": 2614
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "column": 3,
+      "file": "products/0203-screws.png",
+      "name": "Screws",
+      "width": 311,
+      "height": 312,
+      "cellBackground": [
+        241,
+        241,
+        241
+      ],
+      "contentCoverage": 0.3362,
+      "contentBBox": [
+        24,
+        0,
+        311,
+        276
+      ],
+      "avgColor": [
+        145,
+        151,
+        149
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            160,
+            160,
+            160
+          ],
+          "pixels": 6127
+        },
+        {
+          "rgb": [
+            192,
+            192,
+            192
+          ],
+          "pixels": 4915
+        },
+        {
+          "rgb": [
+            128,
+            128,
+            128
+          ],
+          "pixels": 4869
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "file": "products/0204-box-of-nails.png",
+      "name": "Box of nails",
+      "width": 313,
+      "height": 312,
+      "cellBackground": [
+        237,
+        236,
+        236
+      ],
+      "contentCoverage": 0.6633,
+      "contentBBox": [
+        0,
+        0,
+        313,
+        312
+      ],
+      "avgColor": [
+        146,
+        118,
+        92
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            96,
+            64,
+            32
+          ],
+          "pixels": 8426
+        },
+        {
+          "rgb": [
+            160,
+            96,
+            64
+          ],
+          "pixels": 8199
+        },
+        {
+          "rgb": [
+            192,
+            160,
+            128
+          ],
+          "pixels": 7560
+        }
+      ]
+    },
+    {
+      "row": 3,
+      "column": 1,
+      "file": "products/0301-paint-roller.png",
+      "name": "Paint roller",
+      "width": 312,
+      "height": 312,
+      "cellBackground": [
+        237,
+        236,
+        236
+      ],
+      "contentCoverage": 0.2979,
+      "contentBBox": [
+        0,
+        0,
+        312,
+        312
+      ],
+      "avgColor": [
+        158,
+        153,
+        148
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            192,
+            192,
+            192
+          ],
+          "pixels": 7445
+        },
+        {
+          "rgb": [
+            160,
+            160,
+            160
+          ],
+          "pixels": 3668
+        },
+        {
+          "rgb": [
+            32,
+            32,
+            32
+          ],
+          "pixels": 3043
+        }
+      ]
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "file": "products/0302-paintbrush.png",
+      "name": "Paintbrush",
+      "width": 313,
+      "height": 312,
+      "cellBackground": [
+        234,
+        233,
+        234
+      ],
+      "contentCoverage": 0.3346,
+      "contentBBox": [
+        0,
+        0,
+        313,
+        312
+      ],
+      "avgColor": [
+        192,
+        168,
+        135
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            192,
+            192,
+            192
+          ],
+          "pixels": 4258
+        },
+        {
+          "rgb": [
+            224,
+            192,
+            128
+          ],
+          "pixels": 3482
+        },
+        {
+          "rgb": [
+            192,
+            160,
+            96
+          ],
+          "pixels": 3465
+        }
+      ]
+    },
+    {
+      "row": 3,
+      "column": 3,
+      "file": "products/0303-circular-saw-blade.png",
+      "name": "Circular saw blade",
+      "width": 311,
+      "height": 312,
+      "cellBackground": [
+        240,
+        239,
+        240
+      ],
+      "contentCoverage": 0.6048,
+      "contentBBox": [
+        0,
+        13,
+        311,
+        312
+      ],
+      "avgColor": [
+        141,
+        138,
+        137
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            96,
+            96,
+            96
+          ],
+          "pixels": 18556
+        },
+        {
+          "rgb": [
+            192,
+            192,
+            192
+          ],
+          "pixels": 9862
+        },
+        {
+          "rgb": [
+            128,
+            128,
+            128
+          ],
+          "pixels": 8934
+        }
+      ]
+    },
+    {
+      "row": 3,
+      "column": 4,
+      "file": "products/0304-spirit-level.png",
+      "name": "Spirit level",
+      "width": 313,
+      "height": 312,
+      "cellBackground": [
+        235,
+        234,
+        234
+      ],
+      "contentCoverage": 0.2968,
+      "contentBBox": [
+        0,
+        0,
+        313,
+        312
+      ],
+      "avgColor": [
+        189,
+        116,
+        67
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            224,
+            64,
+            0
+          ],
+          "pixels": 7653
+        },
+        {
+          "rgb": [
+            224,
+            128,
+            64
+          ],
+          "pixels": 3776
+        },
+        {
+          "rgb": [
+            32,
+            32,
+            32
+          ],
+          "pixels": 2626
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "column": 1,
+      "file": "products/0401-padlock.png",
+      "name": "Padlock",
+      "width": 312,
+      "height": 313,
+      "cellBackground": [
+        232,
+        232,
+        232
+      ],
+      "contentCoverage": 0.4112,
+      "contentBBox": [
+        0,
+        0,
+        312,
+        313
+      ],
+      "avgColor": [
+        169,
+        143,
+        101
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            128,
+            96,
+            32
+          ],
+          "pixels": 9997
+        },
+        {
+          "rgb": [
+            160,
+            128,
+            64
+          ],
+          "pixels": 3947
+        },
+        {
+          "rgb": [
+            224,
+            192,
+            128
+          ],
+          "pixels": 2591
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "column": 2,
+      "file": "products/0402-work-gloves.png",
+      "name": "Work gloves",
+      "width": 313,
+      "height": 313,
+      "cellBackground": [
+        233,
+        232,
+        233
+      ],
+      "contentCoverage": 0.6464,
+      "contentBBox": [
+        0,
+        0,
+        313,
+        313
+      ],
+      "avgColor": [
+        187,
+        156,
+        100
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            192,
+            128,
+            32
+          ],
+          "pixels": 8001
+        },
+        {
+          "rgb": [
+            160,
+            160,
+            128
+          ],
+          "pixels": 7079
+        },
+        {
+          "rgb": [
+            160,
+            128,
+            128
+          ],
+          "pixels": 5905
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "column": 3,
+      "file": "products/0403-door-hinge.png",
+      "name": "Door hinge",
+      "width": 311,
+      "height": 313,
+      "cellBackground": [
+        236,
+        235,
+        236
+      ],
+      "contentCoverage": 0.5942,
+      "contentBBox": [
+        0,
+        0,
+        311,
+        313
+      ],
+      "avgColor": [
+        138,
+        133,
+        127
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            96,
+            96,
+            96
+          ],
+          "pixels": 14561
+        },
+        {
+          "rgb": [
+            128,
+            128,
+            128
+          ],
+          "pixels": 14050
+        },
+        {
+          "rgb": [
+            128,
+            128,
+            96
+          ],
+          "pixels": 5943
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "column": 4,
+      "file": "products/0404-duct-tape.png",
+      "name": "Duct tape",
+      "width": 313,
+      "height": 313,
+      "cellBackground": [
+        230,
+        229,
+        230
+      ],
+      "contentCoverage": 0.5704,
+      "contentBBox": [
+        0,
+        0,
+        313,
+        313
+      ],
+      "avgColor": [
+        144,
+        143,
+        144
+      ],
+      "dominantColors": [
+        {
+          "rgb": [
+            96,
+            96,
+            96
+          ],
+          "pixels": 20716
+        },
+        {
+          "rgb": [
+            128,
+            128,
+            128
+          ],
+          "pixels": 8822
+        },
+        {
+          "rgb": [
+            160,
+            160,
+            160
+          ],
+          "pixels": 7351
+        }
+      ]
+    }
+  ]
+}

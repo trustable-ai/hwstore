@@ -1,0 +1,30 @@
+import type { Customer, Supplier } from "./types";
+
+export const customers: Customer[] = [
+  { id: "c-001", code: "CLI-0001", name: "Walk-in Customer", type: "retail", email: "", phone: "", address: "", city: "", creditLimit: 0, balance: 0, totalSpent: 18420.5, orderCount: 412, lastOrder: "2025-06-21" },
+  { id: "c-002", code: "CLI-0002", name: "Costruzioni Rossi S.r.l.", type: "contractor", email: "acquisti@costruzionirossi.it", phone: "+39 02 3456 7890", address: "Via Industriali 42", city: "Milano", vatNumber: "IT01234567890", creditLimit: 15000, balance: 4280.0, totalSpent: 86340.2, orderCount: 97, lastOrder: "2025-06-20" },
+  { id: "c-003", code: "CLI-0003", name: "Giulia Ferrari", type: "retail", email: "giulia.ferrari@email.it", phone: "+39 333 123 4567", address: "Via Dante 15", city: "Bergamo", creditLimit: 0, balance: 0, totalSpent: 1240.8, orderCount: 23, lastOrder: "2025-06-18" },
+  { id: "c-004", code: "CLI-0004", name: "EdilMuraglia Di Marco & Figli", type: "trade", email: "info@edilmuraglia.it", phone: "+39 030 555 1212", address: "Strada Provinciale 8", city: "Brescia", vatNumber: "IT09876543210", creditLimit: 8000, balance: 1150.5, totalSpent: 42190.0, orderCount: 64, lastOrder: "2025-06-19" },
+  { id: "c-005", code: "CLI-0005", name: "Impianti Bianchi S.n.c.", type: "trade", email: "uffico@impiantibianchi.it", phone: "+39 02 9876 5432", address: "Via Manzoni 3", city: "Monza", vatNumber: "IT04567891230", creditLimit: 10000, balance: 0, totalSpent: 31875.6, orderCount: 51, lastOrder: "2025-06-15" },
+  { id: "c-006", code: "CLI-0006", name: "Marco Conti", type: "retail", email: "marco.conti@email.it", phone: "+39 340 987 6543", address: "Piazza Garibaldi 9", city: "Milano", creditLimit: 0, balance: 0, totalSpent: 689.9, orderCount: 14, lastOrder: "2025-06-10" },
+  { id: "c-007", code: "CLI-0007", name: "Falegnameria Lombarda", type: "trade", email: "acquisti@falegnamerialombarda.it", phone: "+39 035 444 7878", address: "Via delle Rose 21", city: "Treviglio", vatNumber: "IT03216549870", creditLimit: 6000, balance: 890.0, totalSpent: 22410.3, orderCount: 38, lastOrder: "2025-06-17" },
+  { id: "c-008", code: "CLI-0008", name: "Anna Greco", type: "retail", email: "anna.greco@email.it", phone: "+39 328 555 9090", address: "Via Verdi 77", city: "Seregno", creditLimit: 0, balance: 0, totalSpent: 415.5, orderCount: 9, lastOrder: "2025-05-28" },
+  { id: "c-009", code: "CLI-0009", name: "Piscine Verde S.r.l.", type: "contractor", email: "tecnic@piscineverde.it", phone: "+39 031 222 3344", address: "Via Laghi 5", city: "Como", vatNumber: "IT07891234560", creditLimit: 12000, balance: 6720.4, totalSpent: 54230.9, orderCount: 43, lastOrder: "2025-06-12" },
+  { id: "c-010", code: "CLI-0010", name: "Luca Moretti", type: "retail", email: "luca.moretti@email.it", phone: "+39 349 111 2233", address: "Via Roma 101", city: "Milano", creditLimit: 0, balance: 0, totalSpent: 232.7, orderCount: 6, lastOrder: "2025-06-05" },
+  { id: "c-011", code: "CLI-0011", name: "Elettricità S.r.l.", type: "trade", email: "ordini@electricita.it", phone: "+39 02 7777 8899", address: "Via Edison 14", city: "Sesto San Giovanni", vatNumber: "IT06543219870", creditLimit: 9000, balance: 2340.0, totalSpent: 28960.1, orderCount: 47, lastOrder: "2025-06-21" },
+  { id: "c-012", code: "CLI-0012", name: "Giardino Fiorito S.n.c.", type: "trade", email: "info@giardino Fiorito.it", phone: "+39 0331 66 77 88", address: "Viale dei Fiori 30", city: "Meda", vatNumber: "IT01472583690", creditLimit: 5000, balance: 0, totalSpent: 15780.4, orderCount: 29, lastOrder: "2025-06-08" },
+];
+
+export const suppliers: Supplier[] = [
+  { id: "s-001", code: "FOR-0001", name: "Bosch Professional Distribution", contactName: "Klaus Weber", email: "orders@bosch-dist.de", phone: "+49 89 1234 5678", address: "Wernerwerkstraße 2, Munich", supplies: "Power Tools", leadTimeDays: 4, totalSpend: 128400.0, openOrders: 3, rating: 4.8 },
+  { id: "s-002", code: "FOR-0002", name: "Stanley Black & Decker Italia", contactName: "Laura Bianchi", email: "ordini@stanley-it.it", phone: "+39 02 4567 8910", address: "Via dell'Industria 18, Segrate", supplies: "Hand Tools, Fasteners", leadTimeDays: 5, totalSpend: 96250.5, openOrders: 2, rating: 4.5 },
+  { id: "s-003", code: "FOR-0003", name: "Palmer Cementi S.p.A.", contactName: "Paolo Palmer", email: "vendite@palmercementi.it", phone: "+39 059 33 44 556", address: "Via Cave 3, Carpi", supplies: "Construction Materials", leadTimeDays: 2, totalSpend: 74890.0, openOrders: 4, rating: 4.2 },
+  { id: "s-004", code: "FOR-0004", name: "Legrand Italia S.r.l.", contactName: "Sofia Ricci", email: "b2b@legrand.it", phone: "+39 02 93 45 678", address: "Via Enrico Fermi 1, Rozzano", supplies: "Electrical Supplies", leadTimeDays: 6, totalSpend: 58320.8, openOrders: 1, rating: 4.6 },
+  { id: "s-005", code: "FOR-0005", name: "Grohe Italia S.r.l.", contactName: "Andrea Fontana", email: "trade@grohe.it", phone: "+39 02 80 00 33 44", address: "Viale dell'Artigianato 7, Sesto S.G.", supplies: "Plumbing", leadTimeDays: 7, totalSpend: 41275.2, openOrders: 2, rating: 4.4 },
+  { id: "s-006", code: "FOR-0006", name: "Sikkens Colors Italia", contactName: "Elena Colombo", email: "orders@sikkens.it", phone: "+39 02 40 55 6677", address: "Via dei Coloranti 12, Bologna", supplies: "Paint & Coatings", leadTimeDays: 3, totalSpend: 33940.6, openOrders: 1, rating: 4.7 },
+  { id: "s-007", code: "FOR-0007", name: "Gardena Italia S.r.l.", contactName: "Matteo Romano", email: "allievi@gardena.it", phone: "+39 02 96 81 21", address: "Via dell'Artigianato 22, Vittuone", supplies: "Gardening", leadTimeDays: 5, totalSpend: 27610.9, openOrders: 2, rating: 4.3 },
+  { id: "s-008", code: "FOR-0008", name: "Makita Europe N.V.", contactName: "Jan Peeters", email: "orders@makita-eu.be", phone: "+32 3 448 38 11", address: "Jan Van Rijswijcklaan 154, Antwerp", supplies: "Power Tools", leadTimeDays: 6, totalSpend: 62180.3, openOrders: 1, rating: 4.6 },
+];
+
+export const customerById = (id: string | null) => customers.find((c) => c.id === id);
+export const supplierById = (id: string) => suppliers.find((s) => s.id === id);
