@@ -12,6 +12,7 @@ import {
 import { PageHeader } from "@/components/shared/PageHeader";
 import { StatCard } from "@/components/shared/StatCard";
 import { AreaChart, BarChart, DonutChart } from "@/components/shared/Charts";
+import { ProductImage } from "@/components/shared/ProductImage";
 import { StockBadge } from "@/components/shared/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -153,9 +154,18 @@ export default function Dashboard() {
           <CardContent className="space-y-3">
             {lowStock.map((p) => (
               <div key={p.id} className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-warning/15 text-warning">
-                  <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-                </div>
+                {p.image ? (
+                  <ProductImage
+                    src={p.image}
+                    alt={p.name}
+                    className="h-9 w-9 shrink-0 rounded-md bg-muted"
+                    iconClassName="h-4 w-4"
+                  />
+                ) : (
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-warning/15 text-warning">
+                    <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                )}
                 <div className="min-w-0 flex-1">
                   <Link to={`/products/${p.id}`} className="block truncate text-sm font-medium hover:underline">
                     {p.name}

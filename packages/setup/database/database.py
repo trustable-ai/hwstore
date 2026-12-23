@@ -614,7 +614,12 @@ DDL = [
     """,
     "CREATE INDEX IF NOT EXISTS idx_return_items_return ON return_items(return_id)",
 
-    # -- purchasing domain --------------------------------------------------
+    # -- purchasing domain ----------------------------------------------------
+    # Step 16 extensions: purchase_orders.discount_total / purchase_orders.tax_rate,
+    # purchase_order_items.discount_pct and goods_receipts.idempotency_key are
+    # added both here (fresh installs) and via idempotent ALTERs below (existing
+    # databases). The seed math (line_total = qty * unit_cost, tax = 22% of
+    # subtotal) matches the new column defaults exactly.
     """
     CREATE TABLE IF NOT EXISTS purchase_orders (
       id            BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -626,6 +631,8 @@ DDL = [
       ordered_at    TIMESTAMPTZ   NOT NULL DEFAULT now(),
       expected_date DATE,
       subtotal      NUMERIC(12,2) NOT NULL DEFAULT 0 CHECK (subtotal >= 0),
+      discount_total NUMERIC(12,2) NOT NULL DEFAULT 0 CHECK (discount_total >= 0),
+      tax_rate      NUMERIC(5,2)  NOT NULL DEFAULT 22.00 CHECK (tax_rate >= 0),
       tax_total     NUMERIC(12,2) NOT NULL DEFAULT 0,
       total         NUMERIC(12,2) NOT NULL DEFAULT 0 CHECK (total >= 0),
       created_by    BIGINT        REFERENCES users(id) ON DELETE SET NULL,
@@ -637,6 +644,8 @@ DDL = [
     "CREATE UNIQUE INDEX IF NOT EXISTS uq_pos_number  ON purchase_orders(number)",
     "CREATE INDEX IF NOT EXISTS idx_pos_supplier      ON purchase_orders(supplier_id)",
     "CREATE INDEX IF NOT EXISTS idx_pos_status        ON purchase_orders(status)",
+    "ALTER TABLE IF EXISTS purchase_orders ADD COLUMN IF NOT EXISTS discount_total NUMERIC(12,2) NOT NULL DEFAULT 0 CHECK (discount_total >= 0)",
+    "ALTER TABLE IF EXISTS purchase_orders ADD COLUMN IF NOT EXISTS tax_rate NUMERIC(5,2) NOT NULL DEFAULT 22.00 CHECK (tax_rate >= 0)",
 
     """
     CREATE TABLE IF NOT EXISTS purchase_order_items (
@@ -648,12 +657,14 @@ DDL = [
       qty_ordered  NUMERIC(12,3) NOT NULL CHECK (qty_ordered > 0),
       qty_received NUMERIC(12,3) NOT NULL DEFAULT 0 CHECK (qty_received >= 0),
       unit_cost    NUMERIC(12,4) NOT NULL CHECK (unit_cost >= 0),
+      discount_pct NUMERIC(5,2)  NOT NULL DEFAULT 0 CHECK (discount_pct >= 0 AND discount_pct <= 100),
       line_total   NUMERIC(12,2) NOT NULL,
       CHECK (qty_received <= qty_ordered)
     )
     """,
     "CREATE INDEX IF NOT EXISTS idx_po_items_po      ON purchase_order_items(po_id)",
     "CREATE INDEX IF NOT EXISTS idx_po_items_variant ON purchase_order_items(variant_id)",
+    "ALTER TABLE IF EXISTS purchase_order_items ADD COLUMN IF NOT EXISTS discount_pct NUMERIC(5,2) NOT NULL DEFAULT 0 CHECK (discount_pct >= 0 AND discount_pct <= 100)",
 
     """
     CREATE TABLE IF NOT EXISTS goods_receipts (
@@ -667,11 +678,14 @@ DDL = [
       received_at        TIMESTAMPTZ,
       received_by        BIGINT      REFERENCES users(id) ON DELETE SET NULL,
       note               TEXT,
+      idempotency_key    TEXT,
       created_at         TIMESTAMPTZ NOT NULL DEFAULT now()
     )
     """,
     "CREATE UNIQUE INDEX IF NOT EXISTS uq_receipts_number ON goods_receipts(number)",
     "CREATE INDEX IF NOT EXISTS idx_receipts_po           ON goods_receipts(purchase_order_id)",
+    "ALTER TABLE IF EXISTS goods_receipts ADD COLUMN IF NOT EXISTS idempotency_key TEXT",
+    "CREATE UNIQUE INDEX IF NOT EXISTS uq_receipts_idempotency_key ON goods_receipts(idempotency_key) WHERE idempotency_key IS NOT NULL",
 
     """
     CREATE TABLE IF NOT EXISTS goods_receipt_items (

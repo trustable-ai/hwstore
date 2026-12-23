@@ -21,6 +21,7 @@ import {
   useUnits,
   useUpdateProduct,
 } from "@/hooks/useCatalog";
+import { SpriteImagePicker } from "@/components/shared/SpriteImagePicker";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -484,15 +485,26 @@ export function ProductFormDialog({
             />
           </div>
 
-          <div className="space-y-1.5 sm:col-span-2">
-            <Label htmlFor="product-image">Image URL</Label>
-            <Input
-              id="product-image"
-              name="image_url"
+          <div className="space-y-2 sm:col-span-2">
+            <Label>Product photo</Label>
+            <SpriteImagePicker
               value={form.image_url}
-              onChange={(e) => set("image_url", e.target.value)}
-              placeholder="/products/example.png or https://…"
+              onChange={(url) => set("image_url", url)}
             />
+            <div className="space-y-1.5">
+              <Label htmlFor="product-image">Image URL</Label>
+              <Input
+                id="product-image"
+                name="image_url"
+                value={form.image_url}
+                onChange={(e) => set("image_url", e.target.value)}
+                placeholder="/products/example.png or https://…"
+              />
+              <p className="text-xs text-muted-foreground">
+                Pick one of the supplied tool photos above, or paste a custom
+                image URL.
+              </p>
+            </div>
           </div>
 
           {/* Alternative product codes */}
